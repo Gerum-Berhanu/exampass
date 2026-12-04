@@ -331,6 +331,31 @@ body.page-quick .formula {
   background: #efe6d4;
 }
 .blank-slot { display: inline; }
+.work-area {
+  margin: 0.55rem 0 0.75rem;
+}
+.work-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6.5rem;
+  resize: vertical;
+  font: inherit;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+}
+.work-input::placeholder { color: var(--muted); }
+.work-input:focus {
+  outline: none;
+  border-color: #c4a36a;
+  background: #f7f1e6;
+}
 ol.choices {
   list-style: none;
   margin: 0.2rem 0 0.85rem;
@@ -455,6 +480,14 @@ html.dark .blank-input {
 }
 html.dark .blank-input:focus {
   border-bottom-color: #c4a36a;
+  background: #2c2924;
+}
+html.dark .work-input {
+  background: var(--soft);
+  border-color: var(--line);
+}
+html.dark .work-input:focus {
+  border-color: #c4a36a;
   background: #2c2924;
 }
 html.dark ol.choices li.picked { background: #4a3b24; border-color: #c4a36a; color: #f3e2c4; }

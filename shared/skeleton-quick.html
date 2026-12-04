@@ -339,6 +339,31 @@ body.page-quick .formula {
   background: #efe6d4;
 }
 .blank-slot { display: inline; }
+.work-area {
+  margin: 0.55rem 0 0.75rem;
+}
+.work-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6.5rem;
+  resize: vertical;
+  font: inherit;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+}
+.work-input::placeholder { color: var(--muted); }
+.work-input:focus {
+  outline: none;
+  border-color: #c4a36a;
+  background: #f7f1e6;
+}
 ol.choices {
   list-style: none;
   margin: 0.2rem 0 0.85rem;
@@ -463,6 +488,14 @@ html.dark .blank-input {
 }
 html.dark .blank-input:focus {
   border-bottom-color: #c4a36a;
+  background: #2c2924;
+}
+html.dark .work-input {
+  background: var(--soft);
+  border-color: var(--line);
+}
+html.dark .work-input:focus {
+  border-color: #c4a36a;
   background: #2c2924;
 }
 html.dark ol.choices li.picked { background: #4a3b24; border-color: #c4a36a; color: #f3e2c4; }
@@ -772,8 +805,39 @@ html.dark *::-webkit-scrollbar-thumb:hover { background: #c4a36a; }
         return;
       }
 
-      // Workout / other non-choice items: reveal only
-      ensureActions(article, false);
+      // Workout / other non-choice items: freeform work area + Clear
+      article.classList.add("workout");
+      var work = article.querySelector("textarea.work-input");
+      if (!work) {
+        var wrap = document.createElement("div");
+        wrap.className = "work-area";
+        work = document.createElement("textarea");
+        work.className = "work-input";
+        work.rows = 4;
+        work.setAttribute("aria-label", "Your work");
+        work.placeholder = "Your work…";
+        work.spellcheck = false;
+        wrap.appendChild(work);
+        var insertBefore = article.querySelector(".actions, .reveal, .answer");
+        if (insertBefore) article.insertBefore(wrap, insertBefore);
+        else article.appendChild(wrap);
+      }
+      ensureActions(article, true);
+      var savedWork = picks[String(index)];
+      if (savedWork && typeof savedWork.work === "string") work.value = savedWork.work;
+      work.addEventListener("input", function () {
+        if (!String(work.value).trim()) delete picks[String(index)];
+        else picks[String(index)] = { work: work.value };
+        savePicks();
+      });
+      var clearWork = article.querySelector(".clear-pick");
+      if (clearWork) {
+        clearWork.addEventListener("click", function () {
+          work.value = "";
+          delete picks[String(index)];
+          savePicks();
+        });
+      }
     });
 
     document.querySelectorAll(".reveal").forEach(function (button) {
@@ -855,6 +919,9 @@ html.dark *::-webkit-scrollbar-thumb:hover { background: #c4a36a; }
           }
           article.querySelectorAll(".blank-input").forEach(function (input) {
             input.value = "";
+          });
+          article.querySelectorAll("textarea.work-input").forEach(function (area) {
+            area.value = "";
           });
           var panel = article.querySelector(".answer");
           var reveal = article.querySelector(".reveal");

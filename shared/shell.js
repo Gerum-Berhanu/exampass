@@ -271,8 +271,39 @@
         return;
       }
 
-      // Workout / other non-choice items: reveal only
-      ensureActions(article, false);
+      // Workout / other non-choice items: freeform work area + Clear
+      article.classList.add("workout");
+      var work = article.querySelector("textarea.work-input");
+      if (!work) {
+        var wrap = document.createElement("div");
+        wrap.className = "work-area";
+        work = document.createElement("textarea");
+        work.className = "work-input";
+        work.rows = 4;
+        work.setAttribute("aria-label", "Your work");
+        work.placeholder = "Your work…";
+        work.spellcheck = false;
+        wrap.appendChild(work);
+        var insertBefore = article.querySelector(".actions, .reveal, .answer");
+        if (insertBefore) article.insertBefore(wrap, insertBefore);
+        else article.appendChild(wrap);
+      }
+      ensureActions(article, true);
+      var savedWork = picks[String(index)];
+      if (savedWork && typeof savedWork.work === "string") work.value = savedWork.work;
+      work.addEventListener("input", function () {
+        if (!String(work.value).trim()) delete picks[String(index)];
+        else picks[String(index)] = { work: work.value };
+        savePicks();
+      });
+      var clearWork = article.querySelector(".clear-pick");
+      if (clearWork) {
+        clearWork.addEventListener("click", function () {
+          work.value = "";
+          delete picks[String(index)];
+          savePicks();
+        });
+      }
     });
 
     document.querySelectorAll(".reveal").forEach(function (button) {
@@ -354,6 +385,9 @@
           }
           article.querySelectorAll(".blank-input").forEach(function (input) {
             input.value = "";
+          });
+          article.querySelectorAll("textarea.work-input").forEach(function (area) {
+            area.value = "";
           });
           var panel = article.querySelector(".answer");
           var reveal = article.querySelector(".reveal");
