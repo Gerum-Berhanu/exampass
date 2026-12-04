@@ -1,4 +1,4 @@
-/* Mid-exam shell: theme, sidebar, questions. Math is pre-rendered HTML + katex.css. */
+/* Shared shell: theme, sidebar, questions. Math is pre-rendered HTML + inlined katex.css. */
 (function () {
   "use strict";
 

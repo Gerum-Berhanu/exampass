@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = Path(__file__).resolve().parent
+GENERATED = ROOT / "generated"
 INLINE_RE = re.compile(r"\\\((.+?)\\\)", re.DOTALL)
 DISPLAY_RE = re.compile(r"\\\[(.+?)\\\]", re.DOTALL)
 SKIP = re.compile(r"(?is)(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<svg\b[^>]*>.*?</svg>)")
@@ -18,8 +19,8 @@ JS_TAGS = re.compile(r"[ \t]*<script[^>]+(?:katex\.min\.js|auto-render\.min\.js)
 
 def targets():
     files = []
-    for folder in ("brief", "quick", "mock"):
-        d = ROOT / folder
+    for folder in ("brief", "quick", "mock", "extended"):
+        d = GENERATED / folder
         if d.is_dir():
             files.extend(sorted(d.glob("*.html")))
     files.extend(sorted(SHARED.glob("skeleton-*.html")))

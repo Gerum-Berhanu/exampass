@@ -3,11 +3,11 @@ Chapters: 1, 2 (up to Non-homogeneous Linear exclusive)
 Question types: MCQs (20), Fill in the blank space (5), workout (5)
 Exam size: 30
 
-You are writing one mock exam for a student who has the uploaded files in resources/ and has to sit an exam on the chapters named above.
+You are writing one mock exam for a student who has the uploaded files in resource/ (or the pack in extracted/ when it exists) and has to sit an exam on the chapters named above.
 
 Read those files. Keep the source's exact terms. Write the paper in English, even if an upload is not. Stay inside what the files contain. If two parts of an upload disagree, settle the conflict with standard knowledge of that term and make the settled meaning the answer. Do not say the uploads disagree, do not report both sides, and do not ask the student to report both sides. If a term is used in two legitimate senses in different parts of the upload, the question should make clear which sense is meant; that is a double use, not a conflict to report.
 
-Build one paper, not one paper per chapter. Every listed chapter appears. If the exam size does not divide evenly, give the later chapters the extra questions. Save that single file as mock/exam.html.
+Build one paper, not one paper per chapter. Every listed chapter appears. If the exam size does not divide evenly, give the later chapters the extra questions. Save that single file as generated/mock/exam.html.
 
 Size and mix:
 - Exam size is the number of questions. Hit it exactly. It must equal the sum of the counts in Question types.

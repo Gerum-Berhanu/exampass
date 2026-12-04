@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Paste shared/shell.css and shared/shell.js into every notes/exam HTML file.
 
-Each page stays self-contained so it can be shared alone (KaTeX still loads from CDN).
+Each page stays self-contained so it can be shared alone.
 Edit shell.css / shell.js, then run:  python shared/embed_shell.py
 """
 from __future__ import annotations
@@ -11,16 +11,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = Path(__file__).resolve().parent
+GENERATED = ROOT / "generated"
 
 CSS_MARK = 'data-shell="css"'
 JS_MARK = 'data-shell="js"'
 
 CSS_LINK = re.compile(
-    r'[ \t]*<link\s+rel="stylesheet"\s+href="(?:\.\./)?shared/shell\.css"\s*/?>\s*\n?',
+    r'[ \t]*<link\s+rel="stylesheet"\s+href="(?:\.\./)*(?:shared/)?shell\.css"\s*/?>\s*\n?',
     re.I,
 )
 JS_SRC = re.compile(
-    r'[ \t]*<script\s+src="(?:\.\./)?shared/shell\.js"[^>]*>\s*</script>\s*\n?',
+    r'[ \t]*<script\s+src="(?:\.\./)*(?:shared/)?shell\.js"[^>]*>\s*</script>\s*\n?',
     re.I,
 )
 STYLE_BLOCK = re.compile(
@@ -36,7 +37,7 @@ SCRIPT_BLOCK = re.compile(
 def targets() -> list[Path]:
     files: list[Path] = []
     for folder in ("brief", "quick", "mock", "extended"):
-        d = ROOT / folder
+        d = GENERATED / folder
         if d.is_dir():
             files.extend(sorted(d.glob("*.html")))
     files.extend(sorted(SHARED.glob("skeleton-*.html")))

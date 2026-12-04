@@ -1,6 +1,6 @@
 # KaTeX (pre-rendered, single-file offline)
 
-Math HTML is baked into each page. KaTeX **CSS + fonts** are also inlined (`<style data-katex="css">`), so one HTML file works alone with no `shared/` folder beside it.
+Math HTML is baked into each page under `generated/`. KaTeX **CSS + fonts** are also inlined (`<style data-katex="css">`), so one HTML file works alone with no `shared/` folder beside it.
 
 ## Draft → publish
 

@@ -1,8 +1,19 @@
-# Mid-exam shell
+# Shared shell
 
-Reusable chrome for notes and the mock exam. Each finished HTML file is **fully self-contained**: shell CSS/JS, pre-rendered math, and KaTeX CSS+fonts are all inside the file. Copy one chapter HTML anywhere and open it.
+Reusable chrome for course notes and mock exams. Each finished HTML file is **fully self-contained**: shell CSS/JS, pre-rendered math, and KaTeX CSS+fonts are all inside the file. Copy one HTML anywhere and open it.
 
-## Files
+## Workspace layout
+
+| Folder | Role |
+|---|---|
+| `resource/` | Raw original uploads (PDFs, slides, etc.) |
+| `extracted/` | Clean pack derived from `resource/` |
+| `generated/` | Published HTML notes and exams |
+| `generated/brief/` · `quick/` · `extended/` · `mock/` | Length/type subfolders |
+| `prompts/` | Generation prompts (`note`, `exam`, `extract`) |
+| `shared/` | Shell, skeletons, KaTeX, embed/prerender tools |
+
+## Files here
 
 | File | Role |
 |---|---|
@@ -22,9 +33,9 @@ python shared/embed_katex_css.py
 
 ## Wire a page
 
-Copy a skeleton. Keep inlined shell. Pre-render math, then run both embed scripts before sharing.
+Copy a skeleton into the matching `generated/…` folder. Keep inlined shell. Pre-render math, then run both embed scripts before sharing.
 
-- Brief: sidebar + questions
+- Brief / extended: sidebar + questions
 - Quick: `page-quick`, no sidebar/questions
 - Mock: `data-picks-key="mock-exam-picks"`, no sidebar
 
@@ -34,7 +45,7 @@ Group by type under headings. Include Diagram drawing only when the prompt lists
 
 ## Writers / agents
 
-1. Copy skeleton; fill content.
+1. Copy skeleton; fill content under `generated/`.
 2. Draft math with `\(...\)` / `\[...\]`, then prerender.
 3. Edit shell in `shared/`, then `embed_shell.py` and `embed_katex_css.py`.
 4. Reuse `katex.md` and `diagrams.md`.

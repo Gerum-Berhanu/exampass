@@ -3,10 +3,10 @@ Chapters:
 Primary source (optional):
 Tools: PyMuPDF (fitz) or pypdf for text PDFs; python-docx for .docx; OCR only if a file is image-scanned and has no usable text layer
 
-You are extracting exam source material for a later AI that will write study notes and a mock exam. You do not write the notes or the exam. Your job is to turn resources/ into a clean, low-redundancy pack in extracted/ so that later step can work from extracted/ alone and does not need to reopen resources/.
+You are extracting exam source material for a later AI that will write study notes and a mock exam. You do not write the notes or the exam. Your job is to turn resource/ into a clean, low-redundancy pack in extracted/ so that later step can work from extracted/ alone and does not need to reopen resource/.
 
 Inputs:
-- Read only files under resources/ unless Primary source names one file to prefer.
+- Read only files under resource/ unless Primary source names one file to prefer.
 - Cover every chapter listed in Chapters, in that order. Text after a chapter such as “up to X exclusive” is a hard stop: include material before X, exclude X and what follows inside that chapter.
 - If Primary source is filled, treat it as authoritative when sources overlap. Use other uploads only to fill gaps that the primary leaves open.
 - Stay inside what the files contain. Do not invent sections, formulas, definitions, or examples.
@@ -40,7 +40,7 @@ Inside each chapter file, use this order:
 Writing bans:
 - No HTML, CSS, or JavaScript.
 - No study-note prose in a tutor voice, no mock questions, no answer keys, no “summary for the student.”
-- No links into resources/. The extracted pack must stand alone.
+- No links into resource/. The extracted pack must stand alone.
 - Do not copy whole pages when a compressed rule keeps the same exam meaning.
 
 When you finish, extracted/ is the only source needed for notes and exams on the listed chapters.

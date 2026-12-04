@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+shared/_node/
+shared/_prerender_*.json
+.cursor/

@@ -64,10 +64,13 @@ def build_css() -> str:
     return css
 
 
+GENERATED = ROOT / "generated"
+
+
 def targets() -> list[Path]:
     files: list[Path] = []
     for folder in ("brief", "quick", "mock", "extended"):
-        d = ROOT / folder
+        d = GENERATED / folder
         if d.is_dir():
             files.extend(sorted(d.glob("*.html")))
     files.extend(sorted(SHARED.glob("skeleton-*.html")))
