@@ -43,6 +43,10 @@ Copy a skeleton into the matching `generated/…` folder. Keep inlined shell. Pr
 
 Group by type under headings. Include Diagram drawing only when the prompt lists it and a drawing is required. Teaching figures in the body do not need that question type.
 
+- Multiple choice: `ol.choices` + Clear
+- Fill in the blank: put `________` in the stem (or `class="blank"` / `<span class="blank-slot"></span>`). Shell turns those into text inputs with Clear; Show all / Clear all apply too
+- Workout: prompt + reveal only — no answer input
+
 ## Writers / agents
 
 1. Copy skeleton; fill content under `generated/`.

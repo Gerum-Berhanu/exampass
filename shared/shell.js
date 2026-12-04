@@ -114,57 +114,165 @@
       if (picked && !picked.classList.contains("right")) picked.classList.add("wrong");
     }
 
-    articles.forEach(function (article, index) {
-      var list = article.querySelector("ol.choices");
+    function ensureActions(article, wantsClear) {
       var reveal = article.querySelector(".reveal");
       var panel = article.querySelector(".answer");
-
-      if (reveal && panel && !article.querySelector(".actions")) {
-        var actions = document.createElement("div");
+      if (!reveal || !panel) return null;
+      var actions = article.querySelector(".actions");
+      if (!actions) {
+        actions = document.createElement("div");
         actions.className = "actions";
         reveal.parentNode.insertBefore(actions, reveal);
         actions.appendChild(reveal);
-        if (list) {
-          var clearBtn = document.createElement("button");
-          clearBtn.type = "button";
-          clearBtn.className = "clear-pick";
-          clearBtn.textContent = "Clear";
-          actions.appendChild(clearBtn);
-        }
       }
+      var clearEl = actions.querySelector(".clear-pick");
+      if (wantsClear && !clearEl) {
+        clearEl = document.createElement("button");
+        clearEl.type = "button";
+        clearEl.className = "clear-pick";
+        clearEl.textContent = "Clear";
+        actions.appendChild(clearEl);
+      }
+      return actions;
+    }
 
-      if (!list) return;
-      var items = Array.prototype.slice.call(list.querySelectorAll("li"));
-      function clearPick() {
-        items.forEach(function (li) { li.classList.remove("picked", "right", "wrong"); });
-        delete picks[String(index)];
-        savePicks();
-        if (panel && !panel.hasAttribute("hidden")) grade(article);
+    function promptHasBlankMarks(article) {
+      if (article.classList.contains("blank")) return true;
+      if (article.querySelector(".blank-input, .blank-slot")) return true;
+      var chunks = [];
+      for (var i = 0; i < article.children.length; i++) {
+        var child = article.children[i];
+        if (child.classList.contains("answer") || child.classList.contains("actions") || child.classList.contains("choices")) break;
+        chunks.push(child.textContent || "");
       }
-      items.forEach(function (li) {
-        li.setAttribute("tabindex", "0");
-        li.setAttribute("role", "button");
-        function pick() {
-          items.forEach(function (other) { other.classList.remove("picked"); });
-          li.classList.add("picked");
-          picks[String(index)] = items.indexOf(li);
-          savePicks();
-          grade(article);
-        }
-        li.addEventListener("click", pick);
-        li.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            pick();
+      return /_{3,}/.test(chunks.join(" "));
+    }
+
+    function materializeBlankInputs(article) {
+      var existing = article.querySelectorAll(".blank-input");
+      if (existing.length) return Array.prototype.slice.call(existing);
+
+      article.querySelectorAll(".blank-slot").forEach(function (slot) {
+        if (slot.querySelector(".blank-input")) return;
+        var input = document.createElement("input");
+        input.type = "text";
+        input.className = "blank-input";
+        input.setAttribute("aria-label", "Your answer");
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        slot.appendChild(input);
+      });
+
+      var skip = function (node) {
+        return !!(node.parentElement && node.parentElement.closest(".answer, .actions, .blank-input, script, style"));
+      };
+      var walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null);
+      var textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(function (node) {
+        if (skip(node) || !node.nodeValue || !/_{3,}/.test(node.nodeValue)) return;
+        var parts = node.nodeValue.split(/(_{3,})/);
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (/^_{3,}$/.test(part)) {
+            var input = document.createElement("input");
+            input.type = "text";
+            input.className = "blank-input";
+            input.setAttribute("aria-label", "Your answer");
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            frag.appendChild(input);
+          } else if (part) {
+            frag.appendChild(document.createTextNode(part));
           }
         });
+        node.parentNode.replaceChild(frag, node);
       });
-      if (Object.prototype.hasOwnProperty.call(picks, String(index))) {
-        var saved = picks[String(index)];
-        if (items[saved]) items[saved].classList.add("picked");
+
+      return Array.prototype.slice.call(article.querySelectorAll(".blank-input"));
+    }
+
+    function readBlanks(inputs) {
+      return inputs.map(function (input) { return input.value; });
+    }
+
+    function writeBlanks(inputs, values) {
+      inputs.forEach(function (input, i) {
+        input.value = values && values[i] != null ? values[i] : "";
+      });
+    }
+
+    function clearBlankState(article, index, inputs) {
+      writeBlanks(inputs, []);
+      delete picks[String(index)];
+      savePicks();
+    }
+
+    articles.forEach(function (article, index) {
+      var list = article.querySelector("ol.choices");
+      var panel = article.querySelector(".answer");
+      var isBlank = !list && promptHasBlankMarks(article);
+
+      if (list) {
+        ensureActions(article, true);
+        var items = Array.prototype.slice.call(list.querySelectorAll("li"));
+        function clearPick() {
+          items.forEach(function (li) { li.classList.remove("picked", "right", "wrong"); });
+          delete picks[String(index)];
+          savePicks();
+          if (panel && !panel.hasAttribute("hidden")) grade(article);
+        }
+        items.forEach(function (li) {
+          li.setAttribute("tabindex", "0");
+          li.setAttribute("role", "button");
+          function pick() {
+            items.forEach(function (other) { other.classList.remove("picked"); });
+            li.classList.add("picked");
+            picks[String(index)] = items.indexOf(li);
+            savePicks();
+            grade(article);
+          }
+          li.addEventListener("click", pick);
+          li.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              pick();
+            }
+          });
+        });
+        var savedPick = picks[String(index)];
+        if (typeof savedPick === "number" && items[savedPick]) items[savedPick].classList.add("picked");
+        var clearMc = article.querySelector(".clear-pick");
+        if (clearMc) clearMc.addEventListener("click", clearPick);
+        return;
       }
-      var clearEl = article.querySelector(".clear-pick");
-      if (clearEl) clearEl.addEventListener("click", clearPick);
+
+      if (isBlank) {
+        article.classList.add("blank");
+        var inputs = materializeBlankInputs(article);
+        if (!inputs.length) return;
+        ensureActions(article, true);
+        var savedBlank = picks[String(index)];
+        if (savedBlank && Array.isArray(savedBlank.blanks)) writeBlanks(inputs, savedBlank.blanks);
+        inputs.forEach(function (input) {
+          input.addEventListener("input", function () {
+            var values = readBlanks(inputs);
+            if (values.every(function (v) { return !String(v).trim(); })) delete picks[String(index)];
+            else picks[String(index)] = { blanks: values };
+            savePicks();
+          });
+        });
+        var clearBlank = article.querySelector(".clear-pick");
+        if (clearBlank) {
+          clearBlank.addEventListener("click", function () {
+            clearBlankState(article, index, inputs);
+          });
+        }
+        return;
+      }
+
+      // Workout / other non-choice items: reveal only
+      ensureActions(article, false);
     });
 
     document.querySelectorAll(".reveal").forEach(function (button) {
@@ -244,6 +352,9 @@
               li.classList.remove("picked", "right", "wrong");
             });
           }
+          article.querySelectorAll(".blank-input").forEach(function (input) {
+            input.value = "";
+          });
           var panel = article.querySelector(".answer");
           var reveal = article.querySelector(".reveal");
           if (panel) panel.setAttribute("hidden", "");

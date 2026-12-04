@@ -310,6 +310,27 @@ body.page-quick .formula {
   color: var(--muted);
   margin: 0 0 0.55rem;
 }
+.blank-input {
+  font: inherit;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  color: var(--ink);
+  background: var(--soft);
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 0.1rem 0.35rem 0.05rem;
+  margin: 0 0.15rem;
+  min-width: 6.5rem;
+  max-width: 100%;
+  width: 9rem;
+  line-height: 1.35;
+}
+.blank-input:focus {
+  outline: none;
+  border-bottom-color: #8d6a32;
+  background: #efe6d4;
+}
+.blank-slot { display: inline; }
 ol.choices {
   list-style: none;
   margin: 0.2rem 0 0.85rem;
@@ -428,6 +449,14 @@ html.dark .clear-pick, html.dark .clear-all { color: var(--muted); border-color:
 html.dark .clear-pick:hover, html.dark .clear-all:hover { background: var(--soft); color: var(--ink); }
 html.dark .note, html.dark .disagree { border-left-color: #9a9186; }
 html.dark .code { border: 1px solid #3d3932; }
+html.dark .blank-input {
+  background: var(--soft);
+  border-bottom-color: var(--ink);
+}
+html.dark .blank-input:focus {
+  border-bottom-color: #c4a36a;
+  background: #2c2924;
+}
 html.dark ol.choices li.picked { background: #4a3b24; border-color: #c4a36a; color: #f3e2c4; }
 html.dark ol.choices li.right { background: #2f3d28; border-color: #8aaa70; color: #d8e8cc; }
 html.dark ol.choices li.picked.wrong { background: #4a302a; border-color: #c48878; color: #f0d2c8; }
