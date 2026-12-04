@@ -45,7 +45,7 @@ Group by type under headings. Include Diagram drawing only when the prompt lists
 
 - Multiple choice: `ol.choices` + Clear
 - Fill in the blank: put `________` in the stem (or `class="blank"` / `<span class="blank-slot"></span>`). Shell turns those into text inputs with Clear; Show all / Clear all apply too
-- Workout: prompt + reveal only — no answer input
+- Workout: written solve/explain — prompt + reveal only, no answer input, no “draw the …” unless Question types lists Diagram drawing separately
 
 ## Writers / agents
 

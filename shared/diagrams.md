@@ -1,8 +1,8 @@
 # Diagrams (reuse this draw.io-style SVG recipe)
 
-Use for teaching figures in the chapter body. Add Diagram drawing **questions** only when the prompt lists that type and the student must draw.
+Use for teaching figures in the chapter body. Diagram drawing **questions** exist only when Question types names that type explicitly. Workout is not drawing — never turn a workout into “draw the diagram,” and do not put SVG answers on ordinary workouts.
 
-Redraw figures from the upload as inline SVG. Do not fake connections with CSS flex/grid boxes. Put the figure in `<figure class="draw">` in notes, or `<div class="draw">` inside a revealed answer.
+Redraw figures from the upload as inline SVG. Do not fake connections with CSS flex/grid boxes. Put teaching figures in `<figure class="draw">` in notes. Use `<div class="draw">` inside a revealed answer only for an explicit Diagram drawing question.
 
 ## Rules
 

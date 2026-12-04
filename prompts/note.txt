@@ -41,7 +41,7 @@ Writing rules:
 Questions:
 If question types were filled in, follow that mix. If they were left blank, still write about five likely critical questions (default MCQs). Do not build a large practice set. Notes stay minimal; the mock exam is where the large set lives.
 
-Diagram drawing is optional and only when Question types lists it and the upload expects a drawing. Teaching SVGs in the chapter body are not a reason to add that question type.
+Diagram drawing is a separate question type and appears only when Question types lists it by name. Workout / MCQ / fill-in never ask the student to draw. Teaching SVGs belong in the chapter body only and are not a reason to add drawing questions.
 
 Use the same question markup and interaction as the mock exam (see shared/skeleton-brief.html and shared/README.md). Group questions by type under headings in the same order as Question types. Do not interleave types. Do not put the type name on every question. Numbering comes from the shared CSS on article.q.
 
