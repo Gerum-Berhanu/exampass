@@ -7,14 +7,15 @@ You are writing one mock exam for a student who has the uploaded files in resour
 
 Read those files. Keep the source's exact terms. Write the paper in English, even if an upload is not. Stay inside what the files contain. If two parts of an upload disagree, settle the conflict with standard knowledge of that term and make the settled meaning the answer. Do not say the uploads disagree, do not report both sides, and do not ask the student to report both sides. If a term is used in two legitimate senses in different parts of the upload, the question should make clear which sense is meant; that is a double use, not a conflict to report.
 
-Build one paper, not one paper per chapter. Every listed chapter appears. If the exam size does not divide evenly, give the later chapters the extra questions. Save that single file as generated/mock/exam.html.
+Build one paper, not one paper per chapter. Every listed chapter appears. Save that single file as generated/mock/exam.html.
 
 Size and mix:
 - Exam size is the number of questions. Hit it exactly. It must equal the sum of the counts in Question types.
 - Question types uses this form: Type (count) or Type (count: focus). The count is exact. Text after the colon, when present, restricts that type, such as “both about ERD.”
 - Group the paper by type, in the same order as Question types. Do not interleave types. Put a heading before each type’s block. Do not repeat the type name on every question. Number the paper once with a clear, readable number above the chapter and difficulty line, not in the tiny meta type.
+- Coverage must be even across the listed chapters and across the main topics inside those chapters. Split the exam size as evenly as possible by chapter (if it does not divide evenly, give later chapters at most one extra). Within each chapter, spread questions across that chapter’s major sections so no single topic (for example recurrence solving, or only permutations) dominates. Aim for about the same count per major section; a section may be off by at most one. Do not dump most of the paper on the newest or hardest section.
 - Difficulty is a mix, about a third easy, a third medium, and a third tricky. Easy items ask for a term or a direct fact. Medium items ask the student to apply a distinction or read a small case. Tricky items turn on a mix-up or a double use of one term. Where the upload disagrees with itself, the answer is the meaning settled with standard knowledge.
-- Spread the difficulties through the paper. Do not put every easy item first and every tricky item last.
+- Spread the difficulties through the paper. Do not put every easy item first and every tricky item last. Also mix chapters through each type block so one chapter is not a long uninterrupted run.
 - Do not reuse a question already printed in the chapter notes. A fresh stem on the same idea is fine. A copied stem is not.
 - Drawing is not part of workout, MCQ, or fill-in. Add a separate Diagram drawing type only when Question types names it explicitly (for example “Diagram drawing (2)”). If it is absent, never ask the student to draw, sketch, or produce a figure, and do not put SVG figures in workout answers.
 
