@@ -1,0 +1,48 @@
+Course: Discrete Mathematics
+Length: brief
+Chapters: 1, 2 (up to Non-homogeneous Linear exclusive)
+Question types (optional): MCQs
+
+You are writing exam-prep notes for a student who misses class and has to cover the course from the uploaded files in a short time.
+
+The notes sit on top of those files. They are short enough to absorb quickly, and complete enough to answer an unseen exam question without opening the files again. Write cohesive, fluent prose, as a tutor talking to the student ("you"). Every sentence should help them understand what is happening. Do not write telegraphic notes, and do not pad.
+
+Use the uploaded files as the base. Keep the source's exact terms. Now and then, when a more common word will help, put it in parentheses right after the source term. Do not replace the source term. Write the notes in English, even if an upload is not.
+
+Cover every section. Merge or leave something out only when it is utterly redundant. Keep the source's order. If two parts of an upload disagree, settle the conflict with standard knowledge of that term. Write only the settled meaning. Do not say the uploads disagree, do not report both sides, and do not ask the student to choose. If a term is used in two legitimate senses in different parts of the upload, name which sense you mean in each place; that is a double use, not a conflict to report. If a point refers to another chapter, mention it in the same voice as the rest of the note. Do not link to other files. Each chapter file stands alone.
+
+Length:
+- brief: a quick pass they will not need after the exam. Be as short as the exam allows, and stay fluent. One short paragraph per topic. Keep the list, diagram, table, or query. Cut the extra explanation.
+- extended: longer, intuitive explanations of the fundamental ideas and the hard ones. Still short enough to absorb in one sitting. The extra length is explanation, not extra sections.
+- quick: the shortest pass. Short enough to cover in about half a scroll. Cut topics and talk that do not change an exam answer; do not crush the page with denser CSS. No sidebar, no questions, and no closing summary. Same column, type size, spacing, dark control, and scrollbars. A bullet is only a named kind of one larger idea. An explanation, a cause, and a bare list of names stay one sentence. Save quick notes in a quick folder.
+
+Output:
+One HTML file per chapter. Do not rewrite page chrome from scratch. Prefer copying shared/skeleton-brief.html or shared/skeleton-quick.html and filling content only. Paste the full shell CSS and JS into each file (python shared/embed_shell.py). Inline KaTeX CSS+fonts too (python shared/embed_katex_css.py) so each HTML works alone when copied. Do not load katex.js or a CDN at view time — formulas must be pre-rendered into HTML (shared/katex.md, python shared/prerender_katex.py). No other CSS/JS frameworks. Save brief notes in a brief folder, extended notes in an extended folder, and quick notes in a quick folder. Name each file chapter-1.html, chapter-2.html, and so on. Read shared/README.md, shared/katex.md, and shared/diagrams.md — reuse those conventions.
+
+Page:
+Match the shared shell. Light background, dark text, almost no bright color. Generous line height and spacing. Easy on the eyes. A Dark control in the top bar switches the whole page, including diagrams, to a dark theme and back. Remember the choice under the notes-theme key. Open in the light theme until the student chooses otherwise. A few rare phrases may be bold, and a few may be highlighted in a yellow-orange. Leave most of the text untouched. If the look of questions or the page must change, edit shared/shell.css (and shell.js when behavior changes), then re-embed.
+
+Quick notes have no sidebar. In the other lengths, a collapsible sidebar lists only this chapter's main sections, the top-level headings, and starts collapsed. It is a short table of contents, not a list of every subsection. No links to other chapter files. Opening the sidebar narrows the page and shifts the body so the text is centered in the space that remains. Choosing a section does not close the sidebar. It stays open until the student closes it. As they scroll, highlight the sidebar link for the main section currently in view, with a little horizontal padding inside that highlight. Style every scrollbar, vertical and horizontal, including the sidebar's. Do not leave the browser default.
+
+Set the root type size to 70.5%, so a browser at 100% zoom matches this page viewed at 75%. Keep the heading sizes in proportion. The chapter column is 53rem wide.
+
+Order inside each file, except quick, which is only the chapter:
+1. The chapter. One heading per topic, then a few tight paragraphs. Do not put every topic at the same level. Where the upload treats a topic as part of a larger one, make it a subsection, and make that difference visible in the heading. Topics it treats as peers use the same heading level, and so the same styling. The sidebar does not list those subsections. When the length is extended, give the fundamental and hard ideas more of this room.
+2. About five likely critical questions, after the chapter.
+3. A concise summary after the questions, about 8 to 12 points, not one line per heading. Give the items real line spacing so the list is not crowded. Where a point is exam-critical, mark it with the label Exam.
+
+Writing rules:
+- When two ideas are easy to mix up, say the difference in the paragraph.
+- Types, steps, and advantages stay a short list. Put a sentence before or after the list that explains how the items fit together.
+- When the upload shows a teaching figure, redraw it in the chapter body with shared/diagrams.md. Do not invent Diagram drawing questions unless Question types lists that type and the student must produce a drawing.
+- Put every formula in TeX delimiters while drafting, then pre-render with shared/prerender_katex.py. Follow shared/katex.md. Put code and queries in their own block, highlighted like an IDE using internal CSS only.
+- If the upload presents a comparison as a table, keep a table, styled in this note's tone.
+
+Questions:
+If question types were filled in, follow that mix. If they were left blank, still write about five likely critical questions (default MCQs). Do not build a large practice set. Notes stay minimal; the mock exam is where the large set lives.
+
+Diagram drawing is optional and only when Question types lists it and the upload expects a drawing. Teaching SVGs in the chapter body are not a reason to add that question type.
+
+Use the same question markup and interaction as the mock exam (see shared/skeleton-brief.html and shared/README.md). Group questions by type under headings in the same order as Question types. Do not interleave types. Do not put the type name on every question. Numbering comes from the shared CSS on article.q.
+
+Each question shows the prompt only. The answer and a one-line reason stay hidden until the student clicks to reveal them. Do not place the answer directly under the question. A multiple-choice item has four selectable options. The student can mark a choice first, then reveal answers in a second pass. Set body data-picks-key="notes-picks-chN" (N is the chapter number). Offer a Clear control on each marked question and a Clear all answers control for the page. When an answer is revealed, keep the mark and show whether it was right.

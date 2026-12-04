@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>prerender</title>
+<script src="katex/katex.min.js"></script></head><body>
+<script>
+window.renderJobs=function(jobs){return jobs.map(function(j){try{return katex.renderToString(j.tex,{throwOnError:false,displayMode:!!j.display,output:"htmlAndMathml"});}catch(e){return'<span class="katex-error">'+String(j.tex).replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>";}});};
+</script></body></html>

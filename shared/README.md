@@ -1,0 +1,40 @@
+# Mid-exam shell
+
+Reusable chrome for notes and the mock exam. Each finished HTML file is **fully self-contained**: shell CSS/JS, pre-rendered math, and KaTeX CSS+fonts are all inside the file. Copy one chapter HTML anywhere and open it.
+
+## Files
+
+| File | Role |
+|---|---|
+| `shell.css` / `shell.js` | Canonical look and question UI |
+| `embed_shell.py` | Pastes shell into every page |
+| `embed_katex_css.py` | Inlines KaTeX CSS + fonts (data URIs) for single-file sharing |
+| `katex/` | Source CSS/fonts/`katex.min.js` for builds and prerender harness |
+| `prerender_katex.py` / `prerender_harness.html` | Bake formulas into HTML |
+| `katex.md` | Formula conventions |
+| `diagrams.md` | SVG teaching-figure recipe |
+| `skeleton-*.html` | Templates |
+
+```bash
+python shared/embed_shell.py
+python shared/embed_katex_css.py
+```
+
+## Wire a page
+
+Copy a skeleton. Keep inlined shell. Pre-render math, then run both embed scripts before sharing.
+
+- Brief: sidebar + questions
+- Quick: `page-quick`, no sidebar/questions
+- Mock: `data-picks-key="mock-exam-picks"`, no sidebar
+
+## Questions
+
+Group by type under headings. Include Diagram drawing only when the prompt lists it and a drawing is required. Teaching figures in the body do not need that question type.
+
+## Writers / agents
+
+1. Copy skeleton; fill content.
+2. Draft math with `\(...\)` / `\[...\]`, then prerender.
+3. Edit shell in `shared/`, then `embed_shell.py` and `embed_katex_css.py`.
+4. Reuse `katex.md` and `diagrams.md`.
