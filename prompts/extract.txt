@@ -7,9 +7,10 @@ You are extracting exam source material for a later AI that will write study not
 
 Inputs:
 - Read only files under resource/ unless Primary source names one file to prefer.
-- Cover every chapter listed in Chapters, in that order. Text after a chapter such as “up to X exclusive” is a hard stop: include material before X, exclude X and what follows inside that chapter.
+- Cover every chapter listed in Chapters, in that order. Text after a chapter such as “up to X exclusive” is a hard stop: include material before X, exclude X and what follows inside that chapter. Everything before that stop is in scope, including late subsections that still sit before the cut.
 - If Primary source is filled, treat it as authoritative when sources overlap. Use other uploads only to fill gaps that the primary leaves open.
 - Stay inside what the files contain. Do not invent sections, formulas, definitions, or examples.
+- When the source numbers or names parallel cases of one method, keep every case that falls inside the chapter cut as its own subsection. Do not drop a later case because an earlier case already illustrated the method.
 
 Extraction:
 - Prefer real text extraction over screenshots or retyping from memory.
@@ -32,7 +33,7 @@ Output layout:
 
 Inside each chapter file, use this order:
 1. Title and scope of the chapter
-2. Sections in the source’s order. Use the source’s heading names when they exist. Nest a topic as a subsection when the source treats it as part of a larger one.
+2. Sections in the source’s order. Use the source’s heading names when they exist. Nest a topic as a subsection when the source treats it as part of a larger one. Parallel cases under one method stay separate subsections through the last in-scope case.
 3. Under each section: definitions and rules first, then formulas, then at most one short example or pattern (“when you see X, use Y”), then any table or algorithm worth keeping.
 4. Diagrams the source actually contains that a later note or exam should redraw: name each one and describe it in one or two lines (shapes, labels, what connects to what). Do not draw SVG or ASCII art unless a tiny table is clearer than a sentence.
 5. End with a short “Exam-critical” bullet list for that chapter only.
