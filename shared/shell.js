@@ -185,6 +185,53 @@
       });
     });
 
+    function ensureToolbarControls() {
+      var toolbar = document.querySelector(".q-toolbar");
+      if (!toolbar) {
+        var first = document.querySelector("article.q");
+        if (!first) return;
+        toolbar = document.createElement("div");
+        toolbar.className = "q-toolbar";
+        first.parentNode.insertBefore(toolbar, first);
+      }
+      var showAll = document.getElementById("show-all");
+      if (!showAll) {
+        showAll = document.createElement("button");
+        showAll.id = "show-all";
+        showAll.className = "show-all";
+        showAll.type = "button";
+        showAll.textContent = "Show all answers";
+        var clearBtn = document.getElementById("clear-all");
+        if (clearBtn && clearBtn.parentNode === toolbar) toolbar.insertBefore(showAll, clearBtn);
+        else toolbar.insertBefore(showAll, toolbar.firstChild);
+      }
+      if (!document.getElementById("clear-all")) {
+        var clearAllBtn = document.createElement("button");
+        clearAllBtn.id = "clear-all";
+        clearAllBtn.className = "clear-all";
+        clearAllBtn.type = "button";
+        clearAllBtn.textContent = "Clear all answers";
+        toolbar.appendChild(clearAllBtn);
+      }
+    }
+
+    ensureToolbarControls();
+
+    var showAll = document.getElementById("show-all");
+    if (showAll) {
+      showAll.addEventListener("click", function () {
+        document.querySelectorAll("article.q").forEach(function (article) {
+          var panel = article.querySelector(".answer");
+          var reveal = article.querySelector(".reveal");
+          if (panel) {
+            panel.removeAttribute("hidden");
+            grade(article);
+          }
+          if (reveal) reveal.textContent = "Hide answer";
+        });
+      });
+    }
+
     var clearAll = document.getElementById("clear-all");
     if (clearAll) {
       clearAll.addEventListener("click", function () {

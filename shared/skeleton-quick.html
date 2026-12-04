@@ -201,19 +201,6 @@ mark {
   line-height: 1.75;
 }
 .outline li { margin: 0.78rem 0; }
-.exam {
-  font-family: "Segoe UI", Calibri, sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1px solid var(--mark);
-  color: var(--mark);
-  border-radius: 3px;
-  padding: 0.05rem 0.32rem;
-  margin-left: 0.3rem;
-  vertical-align: 0.1em;
-  white-space: nowrap;
-}
 .note, .disagree {
   background: var(--warn-bg);
   border-left: 3px solid #8a8172;
@@ -373,19 +360,19 @@ ol.choices li.picked.wrong {
   align-items: center;
   margin: 0.15rem 0 0.2rem;
 }
-.reveal, .clear-pick, .clear-all {
+.reveal, .clear-pick, .clear-all, .show-all {
   font-family: "Segoe UI", Calibri, sans-serif;
   font-size: 0.86rem;
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
   cursor: pointer;
 }
-.reveal {
+.reveal, .show-all {
   background: var(--ink);
   color: #f6f4ef;
   border: 0;
 }
-.reveal:hover { background: #333028; }
+.reveal:hover, .show-all:hover { background: #333028; }
 .clear-pick, .clear-all {
   background: transparent;
   color: var(--muted);
@@ -443,8 +430,8 @@ html.dark h3 { color: #e4d3b4; border-left-color: #d7a15a; }
 html.dark h4 { color: #d7b07a; }
 html.dark #sidebar a.here { background: #4a3b24; color: #f3e2c4; }
 html.dark mark { background: #5a4324; color: #f0d7a8; }
-html.dark .reveal { background: #e8e2d6; color: #1a1916; }
-html.dark .reveal:hover { background: #f4efe4; }
+html.dark .reveal, html.dark .show-all { background: #e8e2d6; color: #1a1916; }
+html.dark .reveal:hover, html.dark .show-all:hover { background: #f4efe4; }
 html.dark .clear-pick, html.dark .clear-all { color: var(--muted); border-color: var(--line); }
 html.dark .clear-pick:hover, html.dark .clear-all:hover { background: var(--soft); color: var(--ink); }
 html.dark .note, html.dark .disagree { border-left-color: #9a9186; }
@@ -669,6 +656,53 @@ html.dark *::-webkit-scrollbar-thumb:hover { background: #c4a36a; }
         button.textContent = open ? "Hide answer" : "Show answer";
       });
     });
+
+    function ensureToolbarControls() {
+      var toolbar = document.querySelector(".q-toolbar");
+      if (!toolbar) {
+        var first = document.querySelector("article.q");
+        if (!first) return;
+        toolbar = document.createElement("div");
+        toolbar.className = "q-toolbar";
+        first.parentNode.insertBefore(toolbar, first);
+      }
+      var showAll = document.getElementById("show-all");
+      if (!showAll) {
+        showAll = document.createElement("button");
+        showAll.id = "show-all";
+        showAll.className = "show-all";
+        showAll.type = "button";
+        showAll.textContent = "Show all answers";
+        var clearBtn = document.getElementById("clear-all");
+        if (clearBtn && clearBtn.parentNode === toolbar) toolbar.insertBefore(showAll, clearBtn);
+        else toolbar.insertBefore(showAll, toolbar.firstChild);
+      }
+      if (!document.getElementById("clear-all")) {
+        var clearAllBtn = document.createElement("button");
+        clearAllBtn.id = "clear-all";
+        clearAllBtn.className = "clear-all";
+        clearAllBtn.type = "button";
+        clearAllBtn.textContent = "Clear all answers";
+        toolbar.appendChild(clearAllBtn);
+      }
+    }
+
+    ensureToolbarControls();
+
+    var showAll = document.getElementById("show-all");
+    if (showAll) {
+      showAll.addEventListener("click", function () {
+        document.querySelectorAll("article.q").forEach(function (article) {
+          var panel = article.querySelector(".answer");
+          var reveal = article.querySelector(".reveal");
+          if (panel) {
+            panel.removeAttribute("hidden");
+            grade(article);
+          }
+          if (reveal) reveal.textContent = "Hide answer";
+        });
+      });
+    }
 
     var clearAll = document.getElementById("clear-all");
     if (clearAll) {

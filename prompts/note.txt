@@ -29,7 +29,7 @@ Set the root type size to 70.5%, so a browser at 100% zoom matches this page vie
 Order inside each file, except quick, which is only the chapter:
 1. The chapter. One heading per topic, then a few tight paragraphs. Do not put every topic at the same level. Where the upload treats a topic as part of a larger one, make it a subsection, and make that difference visible in the heading. Topics it treats as peers use the same heading level, and so the same styling. The sidebar does not list those subsections. When the length is extended, give the fundamental and hard ideas more of this room.
 2. About five likely critical questions, after the chapter.
-3. A concise summary after the questions, about 8 to 12 points, not one line per heading. Give the items real line spacing so the list is not crowded. Where a point is exam-critical, mark it with the label Exam.
+3. A concise summary after the questions, about 8 to 12 points, not one line per heading. Give the items real line spacing so the list is not crowded. Do not add Exam labels or other badges on summary points.
 
 Writing rules:
 - When two ideas are easy to mix up, say the difference in the paragraph.
@@ -45,4 +45,4 @@ Diagram drawing is optional and only when Question types lists it and the upload
 
 Use the same question markup and interaction as the mock exam (see shared/skeleton-brief.html and shared/README.md). Group questions by type under headings in the same order as Question types. Do not interleave types. Do not put the type name on every question. Numbering comes from the shared CSS on article.q.
 
-Each question shows the prompt only. The answer and a one-line reason stay hidden until the student clicks to reveal them. Do not place the answer directly under the question. A multiple-choice item has four selectable options. The student can mark a choice first, then reveal answers in a second pass. Set body data-picks-key="notes-picks-chN" (N is the chapter number). Offer a Clear control on each marked question and a Clear all answers control for the page. When an answer is revealed, keep the mark and show whether it was right.
+Each question shows the prompt only. The answer and a one-line reason stay hidden until the student clicks to reveal them. Do not place the answer directly under the question. A multiple-choice item has four selectable options. The student can mark a choice first, then reveal answers in a second pass. Set body data-picks-key="notes-picks-chN" (N is the chapter number). Offer a Clear control on each marked question, plus Show all answers and Clear all answers controls for the page. When an answer is revealed, keep the mark and show whether it was right.
