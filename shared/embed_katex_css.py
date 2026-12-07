@@ -69,7 +69,7 @@ GENERATED = ROOT / "generated"
 
 def targets() -> list[Path]:
     files: list[Path] = []
-    for folder in ("brief", "quick", "mock", "extended"):
+    for folder in ("brief", "quick", "mock", "extended", "ultra", "mini-ultra"):
         d = GENERATED / folder
         if d.is_dir():
             files.extend(sorted(d.glob("*.html")))

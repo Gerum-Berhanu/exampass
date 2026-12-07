@@ -19,7 +19,7 @@ JS_TAGS = re.compile(r"[ \t]*<script[^>]+(?:katex\.min\.js|auto-render\.min\.js)
 
 def targets():
     files = []
-    for folder in ("brief", "quick", "mock", "extended"):
+    for folder in ("brief", "quick", "mock", "extended", "ultra", "mini-ultra"):
         d = GENERATED / folder
         if d.is_dir():
             files.extend(sorted(d.glob("*.html")))

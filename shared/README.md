@@ -9,7 +9,7 @@ Reusable chrome for course notes and mock exams. Each finished HTML file is **fu
 | `resource/` | Raw original uploads (PDFs, slides, etc.) |
 | `extracted/` | Clean pack derived from `resource/` |
 | `generated/` | Published HTML notes and exams |
-| `generated/brief/` · `quick/` · `extended/` · `mock/` | Length/type subfolders |
+| `generated/brief/` · `quick/` · `extended/` · `ultra/` · `mini-ultra/` · `mock/` | Mode/type subfolders |
 | `prompts/` | `context.txt` + generation prompts (`extract`, `note`, `exam`) |
 | `shared/` | Shell, skeletons, KaTeX, embed/prerender tools |
 
