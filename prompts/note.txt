@@ -1,7 +1,4 @@
-Course: Discrete Mathematics
-Length: brief
-Chapters: 1, 2 (up to Non-homogeneous Linear exclusive)
-Question types (optional): MCQs
+Read prompts/context.txt first. Use Course, Mode, Chapters, and Question types from there. Mode is one of extended, brief, or quick. For notes, use the type names in Question types; ignore per-type counts (those are for the mock exam). About five questions total unless Mode is quick (no questions).
 
 You are writing exam-prep notes for a student who misses class and has to cover the course from the uploaded files in a short time.
 
@@ -9,9 +6,9 @@ The notes sit on top of those files. They are short enough to absorb quickly, an
 
 Use the uploaded files as the base. Prefer extracted/ when it exists; otherwise use resource/. Keep the source's exact terms. Now and then, when a more common word will help, put it in parentheses right after the source term. Do not replace the source term. Write the notes in English, even if an upload is not.
 
-Cover every section that falls inside the chapter cut in the header (text such as “up to X exclusive” means include everything before X). Merge or leave something out only when it is utterly redundant. Keep the source's order. If the source presents parallel cases of one method, give each in-scope case its own subsection with its rule or formula and a short example. Do not stop after the first one or two cases and treat the method as done. A later case that still sits before the cut is required content, not optional depth. If two parts of an upload disagree, settle the conflict with standard knowledge of that term. Write only the settled meaning. Do not say the uploads disagree, do not report both sides, and do not ask the student to choose. If a term is used in two legitimate senses in different parts of the upload, name which sense you mean in each place; that is a double use, not a conflict to report. If a point refers to another chapter, mention it in the same voice as the rest of the note. Do not link to other files. Each chapter file stands alone.
+Cover every section that falls inside the chapter cut in context (text such as “up to X exclusive” means include everything before X). Merge or leave something out only when it is utterly redundant. Keep the source's order. If the source presents parallel cases of one method, give each in-scope case its own subsection with its rule or formula and a short example. Do not stop after the first one or two cases and treat the method as done. A later case that still sits before the cut is required content, not optional depth. If two parts of an upload disagree, settle the conflict with standard knowledge of that term. Write only the settled meaning. Do not say the uploads disagree, do not report both sides, and do not ask the student to choose. If a term is used in two legitimate senses in different parts of the upload, name which sense you mean in each place; that is a double use, not a conflict to report. If a point refers to another chapter, mention it in the same voice as the rest of the note. Do not link to other files. Each chapter file stands alone.
 
-Length:
+Mode:
 - brief: a quick pass they will not need after the exam. Be as short as the exam allows, and stay fluent. One short paragraph per topic. Keep the list, diagram, table, or query. Cut the extra explanation.
 - extended: longer, intuitive explanations of the fundamental ideas and the hard ones. Still short enough to absorb in one sitting. The extra length is explanation, not extra sections.
 - quick: the shortest pass. Short enough to cover in about half a scroll. Cut talk that does not change an exam answer; do not crush the page with denser CSS. Do not cut an in-scope parallel case of a method. One tight sentence or short paragraph per such case is enough. No sidebar, no questions, and no closing summary. Same column, type size, spacing, dark control, and scrollbars. A bullet is only a named kind of one larger idea. An explanation, a cause, and a bare list of names stay one sentence. Save quick notes under generated/quick/.
@@ -27,7 +24,7 @@ Quick notes have no sidebar. In the other lengths, a collapsible sidebar lists o
 Set the root type size to 70.5%, so a browser at 100% zoom matches this page viewed at 75%. Keep the heading sizes in proportion. The chapter column is 53rem wide.
 
 Order inside each file, except quick, which is only the chapter:
-1. The chapter. One heading per topic, then a few tight paragraphs. Do not put every topic at the same level. Where the upload treats a topic as part of a larger one, make it a subsection, and make that difference visible in the heading. Topics it treats as peers use the same heading level, and so the same styling. The sidebar does not list those subsections. When the length is extended, give the fundamental and hard ideas more of this room.
+1. The chapter. One heading per topic, then a few tight paragraphs. Do not put every topic at the same level. Where the upload treats a topic as part of a larger one, make it a subsection, and make that difference visible in the heading. Topics it treats as peers use the same heading level, and so the same styling. The sidebar does not list those subsections. When Mode is extended, give the fundamental and hard ideas more of this room.
 2. About five likely critical questions, after the chapter.
 3. A concise summary after the questions, about 8 to 12 points, not one line per heading. Give the items real line spacing so the list is not crowded. Do not add Exam labels or other badges on summary points. If the chapter taught parallel cases of one method, the summary must name each in-scope case (not only the first).
 
@@ -39,7 +36,7 @@ Writing rules:
 - If the upload presents a comparison as a table, keep a table, styled in this note's tone.
 
 Questions:
-If question types were filled in, follow that mix. If they were left blank, still write about five likely critical questions (default MCQs). Do not build a large practice set. Notes stay minimal; the mock exam is where the large set lives.
+If Question types were filled in, follow that mix (type names only; ignore counts). If they were left blank, still write about five likely critical questions (default MCQs). Do not build a large practice set. Notes stay minimal; the mock exam is where the large set lives.
 
 Diagram drawing is a separate question type and appears only when Question types lists it by name. Workout / MCQ / fill-in never ask the student to draw. Teaching SVGs belong in the chapter body only and are not a reason to add drawing questions.
 

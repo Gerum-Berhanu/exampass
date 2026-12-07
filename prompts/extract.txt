@@ -1,6 +1,4 @@
-Course:
-Chapters:
-Primary source (optional):
+Read prompts/context.txt first. Use Course, Chapters, and Primary source from there.
 Tools: PyMuPDF (fitz) or pypdf for text PDFs; python-docx for .docx; OCR only if a file is image-scanned and has no usable text layer
 
 You are extracting exam source material for a later AI that will write study notes and a mock exam. You do not write the notes or the exam. Your job is to turn resource/ into a clean, low-redundancy pack in extracted/ so that later step can work from extracted/ alone and does not need to reopen resource/.
