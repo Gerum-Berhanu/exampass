@@ -43,7 +43,7 @@ Copy a skeleton into the matching `generated/…` folder. Keep inlined shell. Pr
 
 Group by type under headings. Include Diagram drawing only when the prompt lists it and a drawing is required. Teaching figures in the body do not need that question type.
 
-- Multiple choice: `ol.choices` + Clear
+- Multiple choice: `ol.choices` + Clear. Keep all four options matched in length, detail, and polish — the correct one must not stand out by wording alone; put the explanation in the hidden reason
 - Fill in the blank: put `________` in the stem (or `class="blank"` / `<span class="blank-slot"></span>`). Shell turns those into text inputs with Clear; Show all / Clear all apply too
 - Workout: written solve/explain — shell adds a freeform textarea + Clear; Show all / Clear all apply. No “draw the …” unless Question types lists Diagram drawing separately
 
