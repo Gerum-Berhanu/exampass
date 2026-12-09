@@ -7,3 +7,4 @@ shared/_prerender_*.json
 resource/
 generated/
 extracted/
+prompts/context.txt
