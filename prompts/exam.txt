@@ -1,6 +1,6 @@
 Read prompts/context.txt first. Use Course, Chapters, Question types, and Exam size from there.
 
-You are writing one mock exam for a student who has the uploaded files in resource/ (or the pack in extracted/ when it exists) and has to sit an exam on the chapters named in context.
+You are writing one mock exam for a student who has the uploaded files in resource/ and has to sit an exam on the chapters named in context.
 
 Read those files. Keep the source's exact terms. Write the paper in English, even if an upload is not. Stay inside what the files contain. Honor the chapter cut in context: everything before an “up to X exclusive” stop is fair game, including late subsections that still sit before the cut. If two parts of an upload disagree, settle the conflict with standard knowledge of that term and make the settled meaning the answer. Do not say the uploads disagree, do not report both sides, and do not ask the student to report both sides. If a term is used in two legitimate senses in different parts of the upload, the question should make clear which sense is meant; that is a double use, not a conflict to report.
 
