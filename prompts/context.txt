@@ -1,6 +1,6 @@
-Course: Introduction to Emerging Technologies
-Mode: brief
-Chapters: 1, 2, 3
-Question types: MCQs (20), Fill in the blank space (5), true/false (5)
+Course: 
+Mode: 
+Chapters: 
+Question types: MCQs (20), Fill in the blank space (5), True/False (5)
 Exam size: 30
 Primary source: the module
